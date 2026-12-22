@@ -1,0 +1,79 @@
+.filtros { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2.5rem; }
+.dias { display: flex; flex-wrap: wrap; gap: 0 2.5rem; }
+.dias label, .linguagens label { position: relative; display: block; }
+.dias input, .linguagens input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.dias label > span { display: flex; align-items: end; gap: 0.6rem; padding-bottom: 0.35rem; border-bottom: 0.5rem solid transparent; font-size: 1.15rem; line-height: 1.2; }
+.dias b { color: var(--apagado); font-size: clamp(5rem, 13vw, 9.5rem); line-height: 0.75; }
+.dias input:checked + span { border-color: var(--texto); }
+.dias input:checked + span b { color: var(--texto); }
+.linguagens { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.linguagens span { display: block; min-height: 2.75rem; padding: 0.55rem 1rem; border: 3px solid transparent; background: var(--cor, var(--ficha)); color: var(--texto); }
+.linguagens [data-linguagem] span { color: var(--tinta); }
+.linguagens input:checked + span { border-color: var(--texto); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+.dias input:focus-visible + span, .linguagens input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 3px; }
+
+/* O poste é a coluna dos horários. As folhas ficam em volta, por espaço. */
+.poste {
+  --largura: clamp(5rem, 9vw, 8rem);
+  margin-top: 1.75rem;
+  padding-bottom: 1.5rem;
+  background: linear-gradient(var(--concreto), var(--concreto)) left / var(--largura) 100% no-repeat;
+}
+.cabeca, .hora { display: grid; grid-template-columns: var(--largura) repeat(var(--espacos), minmax(0, 1fr)); gap: 0 1.5rem; }
+.cabeca { padding-block: 1rem; }
+.cabeca li:first-child { grid-column: 2; }
+.cabeca b { display: block; font-size: 1.35rem; line-height: 1.15; }
+.hora { padding-block: 1rem; border-top: 2px solid var(--concreto); }
+.hora h2 { padding: 0.35rem 0.6rem; color: var(--texto); font-size: clamp(2.4rem, 5vw, 4.25rem); line-height: 0.85; }
+.bloco { display: grid; align-content: start; min-width: 0; container-type: inline-size; }
+/* A primeira coluna encosta no poste. */
+.hora h2 + .bloco { margin-left: -2.25rem; }
+.bloco h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.folha { position: relative; display: block; padding: 0.9rem 1.1rem 1.1rem; background: var(--cor, var(--ficha)); color: var(--tinta); overflow-wrap: anywhere; }
+.bloco .folha:nth-of-type(odd) { transform: rotate(-0.7deg); }
+.bloco .folha:nth-of-type(even) { transform: rotate(0.6deg) translateX(0.35rem); }
+.bloco .folha + .folha { margin-top: -0.35rem; }
+.folha h4 { margin-block: 0.45rem 0.4rem; font-size: clamp(1.7rem, 12cqi, 3.2rem); line-height: 0.9; }
+.selos { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.95rem; }
+.estreia { padding-inline: 0.5rem; background: var(--tinta); color: #fff; }
+.artista { font-weight: 700; }
+.sinopse { margin-top: 0.45rem; font-size: 0.98rem; line-height: 1.35; }
+.pareceres { margin-top: 0.6rem; padding-top: 0.4rem; border-top: 2px solid var(--tinta); }
+
+.nota { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem; margin-top: 1.4rem; }
+.nota b { white-space: nowrap; }
+.folha[data-lugar='escolhida'] h4 { font-size: clamp(1.9rem, 15.5cqi, 4.25rem); line-height: 0.86; }
+.folha[data-lugar='escolhida'] .nota b { font-size: clamp(2.6rem, 18cqi, 5rem); line-height: 0.75; }
+.folha[data-lugar='escolhida'] .nota span { font-weight: 700; }
+.folha[data-lugar='suplente'] { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: baseline; padding: 0.55rem 1.1rem; }
+.folha[data-lugar='suplente'] .selos { grid-column: 1; justify-content: start; font-size: 0.85rem; }
+.folha[data-lugar='suplente'] h4 { grid-column: 1; margin: 0; font-size: 1.35rem; }
+.folha[data-lugar='suplente'] .artista { grid-column: 1; font-weight: 400; font-size: 0.95rem; }
+.folha[data-lugar='suplente'] .nota { grid-area: 1 / 2 / 4 / 3; display: grid; justify-items: end; gap: 0.2rem; margin: 0; }
+.folha[data-lugar='suplente'] .nota b { font-size: 1.6rem; }
+
+.cola { display: grid; place-items: center; min-height: 4.5rem; background: var(--cola); font-size: 0.95rem; }
+.desempate { margin-top: 0.75rem; padding: 0.6rem 0.9rem; border-left: 0.4rem solid var(--texto); background: var(--ficha); font-size: 0.98rem; }
+
+/* Com muitos espaços no mesmo dia, as folhas rolam para o lado e passam por trás do poste, que fica parado com os horários. */
+@media (min-width: 761px) {
+  .poste.largo { position: relative; overflow-x: auto; }
+  .poste.largo > * { width: calc(var(--largura) + var(--espacos) * 13.5rem); }
+  .largo .cabeca::before { content: ''; }
+  .largo .cabeca::before, .largo .hora h2 { position: sticky; left: 0; z-index: 1; background: var(--concreto); box-shadow: 0 0.6rem var(--concreto), 0 -0.6rem var(--concreto); }
+  .largo .hora h2 + .bloco { margin-left: 0; }
+}
+
+@media (max-width: 760px) {
+  .poste { --largura: 4rem; }
+  .cabeca, .hora { grid-template-columns: var(--largura) minmax(0, 1fr); gap: 0 0.75rem; }
+  .cabeca li { grid-column: 2; margin-bottom: 0.75rem; }
+  .cabeca b { font-size: 1.1rem; }
+  .hora h2 { grid-row: 1 / span 20; padding-inline: 0.3rem; font-size: 2.1rem; }
+  .bloco { grid-column: 2; margin-bottom: 0.9rem; }
+  .hora h2 + .bloco { margin-left: 0; }
+  .bloco h3 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 0.25rem; font-size: 0.98rem; }
+  .cola { min-height: 2.5rem; }
+  .dias { gap: 0 1.25rem; }
+}

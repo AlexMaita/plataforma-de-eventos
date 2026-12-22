@@ -1,0 +1,78 @@
+.duas-colunas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; align-items: start; }
+.duas-colunas.invertida { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+.abertura { padding: 1.5rem 1.5rem 2rem; background: var(--azul); color: #fff; --foco: var(--amarelo); }
+.abertura h1 { font-size: clamp(3rem, 6.5vw, 6rem); line-height: 0.86; }
+.abertura > p { margin-top: 1rem; font-size: 1.1rem; }
+.abertura h2::first-letter { text-transform: uppercase; }
+.abertura h2 { margin-top: 1.5rem; padding-top: 0.6rem; border-top: 3px solid var(--amarelo); font-size: 1.75rem; }
+.abertura > ul { margin-top: 0.5rem; }
+.abertura .botao { margin-top: 1rem; background: var(--amarelo); color: var(--tinta); }
+
+.ficha { padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--ficha); }
+.ficha h1 { font-size: clamp(2.6rem, 5vw, 4.25rem); }
+.ficha h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); }
+.ficha h1 + p, .ficha h2 + p { margin-block: 0.75rem 1.5rem; }
+.ficha.vazia { min-height: 12rem; display: grid; place-items: center; font-size: 1.2rem; text-align: center; }
+
+.campo { margin-bottom: 1.4rem; }
+.campo > label, .campo > legend { display: block; margin-bottom: 0.3rem; font-weight: 700; }
+.campo input:not([type='radio']), .campo select, .campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  border-bottom: 3px solid var(--texto);
+  border-radius: 0;
+  background: light-dark(#eef1f2, #1a1f24);
+  font-size: 1.2rem;
+}
+.campo select option { background: var(--ficha); }
+.campo textarea { resize: vertical; line-height: 1.35; }
+.campo :is(input, select, textarea)[aria-invalid='true'] { border-bottom-color: var(--erro); }
+.campo.curto { max-width: 18rem; }
+.campo .erro { margin-top: 0.35rem; flex-basis: 100%; }
+.campo.linguagens > label { margin-bottom: 0; }
+.dica { margin-top: 0.35rem; font-size: 0.95rem; }
+.ficha .linguagens span { background: var(--cor); }
+
+.marca-estreia { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin-bottom: 1.4rem; }
+.marca-estreia input { width: 1.6rem; height: 1.6rem; margin: 0; accent-color: var(--azul); }
+
+.numeros { display: grid; grid-template-columns: repeat(11, minmax(0, 2.75rem)); gap: 0.2rem; }
+.escala legend small { font-weight: 400; }
+.escala label { position: relative; }
+.escala input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.escala span { display: grid; place-items: center; height: 2.75rem; background: light-dark(#e3e8ea, #1a1f24); font-size: 1.15rem; }
+.escala input:hover + span { background: var(--concreto); }
+.escala input:checked + span { background: var(--texto); color: var(--ficha); font-weight: 700; }
+.escala input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+.recado { margin-top: 1.25rem; padding: 0.9rem 1.1rem; color: var(--tinta); font-size: 1.1rem; }
+.recado.certo { background: #5fd391; }
+.recado.falhou { background: #ff7043; }
+.recado a { color: inherit; font-weight: 700; }
+
+.previa { position: sticky; top: 1.5rem; }
+.previa .rotulo { margin-bottom: 0.75rem; }
+.previa .folha { transform: rotate(-1deg); padding: 1.4rem 1.6rem 1.8rem; }
+.previa .folha:not([data-linguagem]), .previa .folha[data-linguagem=''] { background: var(--cola); color: var(--texto); }
+.previa .folha h4 { font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 0.88; }
+
+.abertura .fila { display: grid; gap: 3px; margin-top: 1.25rem; }
+.fila button { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; min-height: 2.9rem; padding: 0.5rem 0.8rem; border: 0; border-left: 0.8rem solid var(--cor); background: #fff; color: var(--tinta); text-align: left; }
+.fila button:hover { background: #e9edee; }
+.fila button[aria-pressed='true'] { background: var(--tinta); color: #fff; }
+.fila b { font-size: 1.1rem; }
+.fila span { white-space: nowrap; font-size: 0.95rem; }
+.impedimento:empty { display: none; }
+.impedimento { margin-bottom: 1.4rem; padding: 0.8rem 1rem; background: var(--amarelo); color: var(--tinta); }
+.feita dl { margin-block: 1rem; }
+.feita dl div { display: flex; justify-content: space-between; padding-block: 0.4rem; border-bottom: 1px solid var(--apagado); }
+.feita dd { font-weight: 700; }
+
+@media (max-width: 860px) {
+  .duas-colunas, .duas-colunas.invertida { grid-template-columns: minmax(0, 1fr); }
+  .previa { position: static; }
+}

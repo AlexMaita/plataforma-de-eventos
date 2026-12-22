@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.nx/
+.angular/
+.dados/
+.env
+.playwright-mcp/
+relatorio-playwright/
+resultados-playwright/
+e2e/cypress/capturas/
+*.tsbuildinfo
+*.log

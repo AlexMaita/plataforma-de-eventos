@@ -1,0 +1,43 @@
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  NX_DAEMON: 'false'
+  OPENSPEC_TELEMETRY: '0'
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            e2e/cypress/package-lock.json
+      - run: npm ci
+      - run: npm run especificacoes
+      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+      - run: npm run e2e
+      - run: npm run cypress:instalar
+      - run: npm run cypress
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: falhas-no-navegador
+          path: |
+            resultados-playwright/
+            e2e/cypress/capturas/
+          if-no-files-found: ignore

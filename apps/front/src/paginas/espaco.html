@@ -1,0 +1,55 @@
+<div class="duas-colunas">
+  <section class="abertura">
+    <h1>Cadastrar espaço</h1>
+    <p>Quem cadastra é a organização, enquanto as inscrições estão abertas. O edital pede lugar para {{ minimo }} pessoas ou mais.</p>
+    @for (grupo of porDia(); track grupo.dia) {
+      <h2>{{ grupo.semana }}, {{ grupo.numero }}</h2>
+      <ul>
+        @for (espaco of grupo.espacos; track espaco.id) {
+          <li><b>{{ espaco.nome }}</b>, {{ espaco.capacidade }} lugares</li>
+        } @empty {
+          <li>{{ espacos.isLoading() ? 'Lendo a lista.' : 'Nenhum espaço até agora.' }}</li>
+        }
+      </ul>
+    }
+  </section>
+
+  <form class="ficha" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <p class="impedimento">{{ edital.impedimento('organizacao', 'inscricoes') }}</p>
+    <fieldset [disabled]="envio.enviando()">
+      <legend class="so-leitor">Dados do espaço</legend>
+
+      <div class="campo">
+        <label for="nome">Nome do espaço</label>
+        <input id="nome" aria-required="true" formControlName="nome" autocomplete="off" [attr.aria-invalid]="!!motivo('nome')" aria-describedby="erro-nome">
+        <p id="erro-nome" class="erro">{{ motivo('nome') }}</p>
+      </div>
+
+      <div class="campo">
+        <label for="endereco">Endereço</label>
+        <input id="endereco" aria-required="true" formControlName="endereco" autocomplete="off" [attr.aria-invalid]="!!motivo('endereco')" aria-describedby="erro-endereco">
+        <p id="erro-endereco" class="erro">{{ motivo('endereco') }}</p>
+      </div>
+
+      <div class="campo curto">
+        <label for="capacidade">Quantas pessoas cabem</label>
+        <input id="capacidade" aria-required="true" type="number" inputmode="numeric" formControlName="capacidade" [attr.aria-invalid]="!!motivo('capacidade')" aria-describedby="erro-capacidade">
+        <p id="erro-capacidade" class="erro">{{ motivo('capacidade') }}</p>
+      </div>
+
+      <div class="campo curto">
+        <label for="dia">Dia em que abre</label>
+        <select id="dia" aria-required="true" formControlName="dia" [attr.aria-invalid]="!!motivo('dia')" aria-describedby="erro-dia">
+          <option value="">Escolha</option>
+          @for (opcao of dias; track opcao.dia) { <option [value]="opcao.dia">{{ opcao.semana }}, {{ opcao.numero }} de maio</option> }
+        </select>
+        <p id="erro-dia" class="erro">{{ motivo('dia') }}</p>
+      </div>
+
+      <button type="submit" class="botao">{{ envio.enviando() ? 'Enviando' : 'Cadastrar espaço' }}</button>
+    </fieldset>
+
+    @if (envio.estado() === 'certo') { <p class="recado certo" role="status" tabindex="-1">{{ envio.recado() }}</p> }
+    @if (envio.estado() === 'falhou') { <p class="recado falhou" role="alert" tabindex="-1">{{ envio.recado() }}</p> }
+  </form>
+</div>

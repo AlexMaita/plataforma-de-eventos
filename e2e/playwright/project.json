@@ -1,0 +1,9 @@
+{
+  "name": "e2e-playwright",
+  "tags": ["tipo:e2e"],
+  "projectType": "application",
+  "implicitDependencies": ["api", "front"],
+  "targets": {
+    "e2e": { "command": "playwright test -c e2e/playwright/playwright.config.ts", "dependsOn": [{ "projects": ["api", "front"], "target": "build" }] }
+  }
+}

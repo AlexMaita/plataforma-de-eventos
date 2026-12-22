@@ -1,0 +1,76 @@
+@if (!podeAvaliar()) {
+  <div class="aviso">
+    <h1>Avaliar projetos</h1>
+    <p>{{ quem() }} não avalia. Em "Quem está usando", escolha alguém da avaliação, como Benê Sarandi.</p>
+  </div>
+} @else {
+  <div class="duas-colunas">
+    <section class="abertura">
+      <h1>Avaliar projetos</h1>
+      <p>Empate na nota é resolvido pelo mérito, depois pelo acesso, depois por quem se inscreveu primeiro.</p>
+      @if (projetos.error()) {
+        <p role="alert">A lista não carregou.</p>
+        <button type="button" class="botao" (click)="projetos.reload()">Tentar de novo</button>
+      } @else {
+        <ul class="fila">
+          @for (item of projetos.value(); track item.id) {
+            <li>
+              <button type="button" [id]="'projeto-' + item.id" [attr.data-linguagem]="item.linguagem" [attr.aria-pressed]="escolhido() === item.id" (click)="escolher(item.id)">
+                <b>{{ item.titulo }}</b> <span>{{ situacao(item) }}</span>
+              </button>
+            </li>
+          } @empty {
+            <li>{{ projetos.isLoading() ? 'Lendo a lista.' : 'Nenhum projeto até agora.' }}</li>
+          }
+        </ul>
+      }
+    </section>
+
+    @if (projeto(); as atual) {
+      <form class="ficha" (submit)="enviar($event, atual)" novalidate>
+        <h2 tabindex="-1">{{ atual.titulo }}</h2>
+        <p>{{ nomes[atual.linguagem] }}, de {{ atual.artista }}. {{ atual.sinopse }}</p>
+
+        @if (atual.avaliacao; as feita) {
+          <div class="feita">
+            <p>Você já avaliou este projeto.</p>
+            <dl>
+              @for (criterio of criterios; track criterio.id) { <div><dt>{{ criterio.nome }}</dt><dd>{{ feita[criterio.id] }}</dd></div> }
+            </dl>
+            <blockquote>{{ feita.parecer }}</blockquote>
+          </div>
+        } @else {
+          <p class="impedimento">{{ atual.proprio ? 'Este projeto é seu. O edital não deixa avaliar o próprio projeto, e o servidor vai recusar.' : edital.impedimento('avaliador', 'avaliacao') }}</p>
+          <fieldset [disabled]="envio.enviando()">
+            <legend class="so-leitor">Notas e parecer</legend>
+            @for (criterio of criterios; track criterio.id) {
+              <fieldset class="campo escala" [attr.aria-describedby]="'erro-' + criterio.id">
+                <legend>{{ criterio.nome }} <small>peso {{ criterio.peso }}</small></legend>
+                <div class="numeros">
+                  @for (nota of escala; track nota) {
+                    <label>
+                      <input type="radio" [id]="criterio.id + '-' + nota" [name]="criterio.id" [value]="nota" [checked]="notas()[criterio.id] === nota" (change)="dar(criterio.id, nota)" [attr.aria-invalid]="!!envio.campos()[criterio.id]">
+                      <span>{{ nota }}</span>
+                    </label>
+                  }
+                </div>
+                <p [id]="'erro-' + criterio.id" class="erro">{{ envio.campos()[criterio.id] }}</p>
+              </fieldset>
+            }
+            <div class="campo">
+              <label for="parecer">Parecer</label>
+              <textarea id="parecer" aria-required="true" rows="4" [value]="parecer()" (input)="parecer.set($any($event.target).value)" [attr.aria-invalid]="!!envio.campos()['parecer']" aria-describedby="erro-parecer"></textarea>
+              <p id="erro-parecer" class="erro">{{ envio.campos()['parecer'] }}</p>
+            </div>
+            <button type="submit" class="botao">{{ envio.enviando() ? 'Enviando' : 'Enviar avaliação' }}</button>
+          </fieldset>
+        }
+
+        @if (envio.estado() === 'certo') { <p class="recado certo" role="status" tabindex="-1">{{ envio.recado() }}</p> }
+        @if (envio.estado() === 'falhou') { <p class="recado falhou" role="alert" tabindex="-1">{{ envio.recado() }}</p> }
+      </form>
+    } @else {
+      <p class="ficha vazia">Escolha um projeto da lista para dar as notas.</p>
+    }
+  </div>
+}

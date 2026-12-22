@@ -1,0 +1,8 @@
+{
+  "name": "regras",
+  "tags": ["tipo:regra"],
+  "targets": {
+    "build": { "command": "tsc -p libs/regras/tsconfig.json" },
+    "test": { "command": "vitest run --root libs/regras --maxWorkers=2" }
+  }
+}

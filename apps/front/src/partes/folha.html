@@ -1,0 +1,23 @@
+<p class="selos">
+  <span>{{ linguagem() }}</span>
+  @if (projeto().estreia) { <span class="estreia">Estreia</span> }
+</p>
+<h4>{{ projeto().titulo || 'Título do projeto' }}</h4>
+<p class="artista">{{ projeto().artista }}</p>
+
+@if (lugar() !== 'suplente') {
+  <p class="sinopse">{{ projeto().sinopse || 'A sinopse aparece aqui enquanto você escreve.' }}</p>
+}
+
+@if (fase() === 'resultado') {
+  @if (projeto().resultado; as resultado) {
+    <p class="nota">
+      <b>{{ nota() }}</b>
+      <span>{{ resultado.colocacao === 1 ? 'Na programação' : resultado.colocacao + 'º no bloco' }}</span>
+    </p>
+  } @else {
+    <p class="nota"><span>Não foi avaliado</span></p>
+  }
+} @else if (fase() === 'avaliacao') {
+  <p class="pareceres">{{ projeto().pareceres }} de {{ projeto().pareceresEsperados }} pareceres</p>
+}

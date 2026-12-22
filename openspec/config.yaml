@@ -1,0 +1,20 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Palco Aberto é um edital cultural fictício: espaços se cadastram, artistas inscrevem projetos e avaliadores dão nota.
+  Escreva todos os artefatos em português do Brasil, direto, sem travessão e sem adjetivo vazio.
+  O validador só reconhece SHALL e MUST. Escreva "DEVE (MUST)" em cada requisito.
+  Use nomes de pessoas e lugares inventados. Nenhum dado real.
+  Não há login. A pessoa escolhe quem é na tela, e isso não é segurança.
+  As regras do edital valem no servidor. A tela avisa, o servidor decide.
+
+rules:
+  proposal:
+    - Diga o que fica de fora.
+  specs:
+    - Todo limite de data ou de número tem um cenário em cima do limite e outro logo depois dele.
+  design:
+    - Toda decisão cita a alternativa descartada e o motivo.
+  tasks:
+    - Cada tarefa diz como conferir que terminou.

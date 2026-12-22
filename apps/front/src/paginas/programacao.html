@@ -1,0 +1,75 @@
+<h1 class="so-leitor">Programação</h1>
+
+<form class="filtros" (submit)="$event.preventDefault()">
+  <fieldset class="dias">
+    <legend class="so-leitor">Dia</legend>
+    @for (opcao of dias; track opcao.dia) {
+      <label>
+        <input type="radio" name="dia" [value]="opcao.dia" [checked]="dia() === opcao.dia" (change)="dia.set(opcao.dia)">
+        <span><b>{{ opcao.numero }}</b> <span>de maio<br> {{ opcao.semana }}</span></span>
+      </label>
+    }
+  </fieldset>
+  <fieldset class="linguagens">
+    <legend class="so-leitor">Linguagem</legend>
+    <label>
+      <input type="radio" name="filtro" value="" [checked]="linguagem() === null" (change)="linguagem.set(null)">
+      <span>Todas</span>
+    </label>
+    @for (opcao of linguagens; track opcao.id) {
+      <label [attr.data-linguagem]="opcao.id">
+        <input type="radio" name="filtro" [value]="opcao.id" [checked]="linguagem() === opcao.id" (change)="linguagem.set(opcao.id)">
+        <span>{{ opcao.nome }}</span>
+      </label>
+    }
+  </fieldset>
+</form>
+
+@if (programacao.error(); as falha) {
+  <div class="aviso aviso-erro" role="alert">
+    <p>{{ erro(falha).mensagem }}</p>
+    <button type="button" class="botao" (click)="programacao.reload()">Tentar de novo</button>
+  </div>
+} @else if (programacao.value(); as dados) {
+  @if (dados.blocos.length === 0) {
+    <div class="aviso">
+      <p>O poste está vazio. Ninguém se inscreveu até agora.</p>
+      <a class="botao" [routerLink]="inscrever">Inscrever um projeto</a>
+    </div>
+  } @else {
+    @if (totalNoDia() === 0) {
+      <div class="aviso" role="status">
+        <p>{{ linguagem() ? 'Nenhum projeto de ' + nomeDaLinguagem() + ' neste dia.' : 'Nenhum projeto neste dia.' }}</p>
+        @if (linguagem()) { <button type="button" class="botao" (click)="linguagem.set(null)">Mostrar todas</button> }
+      </div>
+    }
+
+    <div class="poste" [class.largo]="espacos().length > 5" [style.--espacos]="espacos().length" [attr.data-fase]="dados.fase" [attr.aria-busy]="programacao.isLoading()">
+      <ul class="cabeca" aria-label="Espaços do dia">
+        @for (espaco of espacos(); track espaco.id) {
+          <li><b>{{ espaco.nome }}</b> {{ espaco.endereco }}. {{ espaco.capacidade }} lugares.</li>
+        }
+      </ul>
+      @for (linha of horas(); track linha.horario) {
+        <section class="hora">
+          <h2>{{ linha.hora }}</h2>
+          @for (celula of linha.celulas; track celula.espaco.id) {
+            <div class="bloco" role="group" [attr.aria-label]="celula.espaco.nome + ', ' + linha.hora">
+              <h3>{{ celula.espaco.nome }}</h3>
+              @for (projeto of celula.folhas; track projeto.id) {
+                <app-folha [projeto]="projeto" [fase]="dados.fase" />
+              } @empty {
+                <p class="cola">{{ celula.bloco ? 'Fora do filtro' : 'Livre' }}</p>
+              }
+              @if (celula.bloco && !linguagem() && explicar(celula.bloco); as motivo) {
+                <p class="desempate">{{ motivo }}</p>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  }
+} @else {
+  <p class="espera" role="status">Lendo a programação.</p>
+}

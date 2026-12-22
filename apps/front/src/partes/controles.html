@@ -1,0 +1,26 @@
+<section class="controles" aria-label="Controles da demonstração">
+  <div class="quem">
+    <label for="quem">Quem está usando</label>
+    <select id="quem" [value]="edital.quem()" (change)="edital.trocarPessoa($any($event.target).value)">
+      @for (pessoa of edital.pessoas(); track pessoa.id) {
+        <option [value]="pessoa.id" [selected]="pessoa.id === edital.quem()">{{ pessoa.nome }} ({{ papeis(pessoa.papeis) }})</option>
+      }
+    </select>
+    <p>Não é login. Qualquer um pode trocar.</p>
+  </div>
+
+  <div class="relogio" role="group" aria-labelledby="relogio-titulo">
+    <p id="relogio-titulo" class="rotulo">Que dia é hoje</p>
+    <div class="regua">
+      @for (parada of paradas; track parada.hora) {
+        <button type="button" [attr.aria-pressed]="marcada(parada.hora)" [disabled]="ocupado()" (click)="mudar(edital.ajustarHora(parada.hora))">
+          <b>{{ parada.dia }}</b> <span>{{ parada.nota }}</span>
+        </button>
+      }
+    </div>
+    <p role="status" class="fase">{{ situacao().texto }}</p>
+    @if (falha()) { <p role="alert" class="erro">{{ falha() }}</p> }
+  </div>
+
+  <button type="button" class="recomecar" [disabled]="ocupado()" (click)="mudar(edital.recomecar())">Recomeçar do zero</button>
+</section>

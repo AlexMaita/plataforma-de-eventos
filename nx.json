@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "neverConnectToCloud": true,
+  "analytics": false,
+  "useDaemonProcess": false,
+  "parallel": 1,
+  "defaultBase": "main",
+  "namedInputs": {
+    "producao": ["{projectRoot}/**/*", "!{projectRoot}/testes/**/*", "{workspaceRoot}/tsconfig.base.json", { "externalDependencies": ["typescript"] }]
+  },
+  "targetDefaults": {
+    "build": { "cache": true, "dependsOn": ["^build"], "inputs": ["producao", "^producao"], "outputs": ["{projectRoot}/dist"] },
+    "test": { "cache": true, "dependsOn": ["^build"] }
+  }
+}

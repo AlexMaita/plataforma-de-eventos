@@ -1,0 +1,7 @@
+{
+  "name": "contratos",
+  "tags": ["tipo:contrato"],
+  "targets": {
+    "build": { "command": "tsc -p libs/contratos/tsconfig.json" }
+  }
+}

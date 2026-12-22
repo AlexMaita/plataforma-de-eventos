@@ -1,0 +1,35 @@
+{
+  "name": "front",
+  "tags": ["tipo:front"],
+  "projectType": "application",
+  "sourceRoot": "apps/front/src",
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{projectRoot}/dist"],
+      "options": {
+        "outputPath": "apps/front/dist",
+        "browser": "apps/front/src/main.ts",
+        "index": "apps/front/src/index.html",
+        "tsConfig": "apps/front/tsconfig.json",
+        "assets": [{ "glob": "**/*", "input": "apps/front/publico" }],
+        "styles": ["apps/front/src/estilos/base.css", "apps/front/src/estilos/poste.css", "apps/front/src/estilos/formularios.css"],
+        "optimization": { "scripts": true, "fonts": false, "styles": { "minify": true, "inlineCritical": false } },
+        "outputHashing": "all"
+      },
+      "configurations": {
+        "desenvolvimento": { "optimization": false, "sourceMap": true, "outputHashing": "none" }
+      }
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "continuous": true,
+      "dependsOn": ["^build", { "projects": ["api"], "target": "serve" }],
+      "options": { "buildTarget": "front:build:desenvolvimento", "host": "127.0.0.1", "port": 4251, "proxyConfig": "apps/front/proxy.json" }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": { "buildTarget": "front:build:desenvolvimento", "tsConfig": "apps/front/tsconfig.testes.json", "runner": "vitest", "include": ["../testes/**/*.spec.ts"], "watch": false }
+    }
+  }
+}

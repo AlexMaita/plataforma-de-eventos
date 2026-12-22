@@ -1,0 +1,16 @@
+{
+  "name": "@palco/e2e-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instalação separada: quem quer só abrir a tela não baixa o Cypress.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "abrir": "cypress open --e2e --browser chrome",
+    "tipos": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "cypress": "16.6.0",
+    "typescript": "5.9.3"
+  }
+}

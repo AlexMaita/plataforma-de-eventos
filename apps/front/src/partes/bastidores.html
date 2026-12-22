@@ -1,0 +1,21 @@
+<details class="bastidores">
+  <summary>
+    <b>Bastidores</b>
+    @if (linhas()[0]; as ultima) {
+      <code>{{ ultima.metodo }} {{ ultima.caminho }}</code>
+      <span class="status" [class.recusado]="ultima.status !== 200 && ultima.status !== 201">{{ ultima.status || 'sem resposta' }}</span>
+      <span class="regra">{{ ultima.regra }}</span>
+    }
+  </summary>
+  <p>As últimas respostas da API. O número é o estado HTTP: 201 gravou, 400 veio campo errado, 403 é papel errado e 409 é regra do edital.</p>
+  <ol>
+    @for (linha of linhas(); track linha.numero) {
+      <li>
+        <code>{{ linha.metodo }} {{ linha.caminho }}</code>
+        <span class="status" [class.recusado]="linha.status !== 200 && linha.status !== 201">{{ linha.status || 'sem resposta' }}</span>
+        <span class="regra">{{ linha.regra }}</span>
+        <span class="detalhe">por {{ linha.quem }}, {{ linha.ms }} ms</span>
+      </li>
+    }
+  </ol>
+</details>

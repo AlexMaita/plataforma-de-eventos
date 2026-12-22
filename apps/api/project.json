@@ -1,0 +1,9 @@
+{
+  "name": "api",
+  "tags": ["tipo:api"],
+  "targets": {
+    "build": { "command": "tsc -p apps/api/tsconfig.json" },
+    "serve": { "command": "node --disable-warning=ExperimentalWarning --watch apps/api/dist/main.js", "continuous": true, "dependsOn": ["build"] },
+    "test": { "command": "vitest run --root apps/api --maxWorkers=2", "dependsOn": ["build"] }
+  }
+}

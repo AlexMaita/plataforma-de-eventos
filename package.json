@@ -1,0 +1,43 @@
+{
+  "name": "plataforma-de-eventos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Edital cultural Palco Aberto: espaços se cadastram, artistas inscrevem projetos e avaliadores dão nota. Nx, Angular, NestJS e OpenSpec.",
+  "license": "MIT",
+  "author": "Alex Maita",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "tela": "node --disable-warning=ExperimentalWarning tela/ligar.ts",
+    "dev": "nx serve front",
+    "build": "nx run-many -t build",
+    "lint": "eslint . && tsc -p tsconfig.json",
+    "test": "nx run-many -t test --output-style=static && node --test testes/*.test.ts",
+    "e2e": "nx e2e e2e-playwright --output-style=static",
+    "cypress:instalar": "npm ci --prefix e2e/cypress",
+    "cypress": "nx e2e e2e-cypress --output-style=static",
+    "comparar": "node e2e/comparar.ts",
+    "especificacoes": "node --env-file=openspec/ambiente.txt node_modules/@fission-ai/openspec/bin/openspec.js validate --all --strict"
+  },
+  "devDependencies": {
+    "@angular/build": "21.2.34",
+    "@angular/compiler-cli": "21.2.28",
+    "@fission-ai/openspec": "2.4.2",
+    "@nx/eslint-plugin": "24.1.1",
+    "@playwright/test": "1.66.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "jsdom": "29.1.1",
+    "nx": "24.1.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "allowImportingTsExtensions": true, "declaration": false },
+  "include": ["tela", "testes", "e2e/*.ts", "e2e/playwright"]
+}

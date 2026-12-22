@@ -1,0 +1,33 @@
+<button type="button" class="pular" (click)="irAoConteudo()">Pular para o conteúdo</button>
+
+<header class="topo">
+  <a class="marca" routerLink="/">
+    <span class="nome">Palco Aberto</span>
+    <span class="legenda">Edital de ocupação dos espaços culturais de Porto Aroeira, 2027</span>
+  </a>
+  <img class="cena" src="palco.svg" alt="" width="240" height="150">
+  <nav aria-label="Páginas">
+    @for (item of menu; track item.caminho) {
+      <a [routerLink]="'/' + item.caminho" routerLinkActive="atual" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">{{ item.nome }}</a>
+    }
+  </nav>
+</header>
+
+@if (edital.situacao.hasValue()) {
+  <app-controles />
+}
+
+<main #conteudo tabindex="-1">
+  @if (edital.situacao.hasValue()) {
+    <router-outlet />
+  } @else if (edital.situacao.error(); as falha) {
+    <div class="aviso aviso-erro" role="alert">
+      <p>{{ erro(falha).mensagem }}</p>
+      <button type="button" class="botao" (click)="edital.situacao.reload()">Tentar de novo</button>
+    </div>
+  } @else {
+    <p class="espera" role="status">Abrindo o edital.</p>
+  }
+</main>
+
+<app-bastidores />

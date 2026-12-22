@@ -1,0 +1,76 @@
+<div class="duas-colunas invertida">
+  <form class="ficha" (submit)="enviar($event)" novalidate>
+    <h1>Inscrever projeto</h1>
+    <p>Até {{ limite }} por pessoa. Vários projetos podem pedir o mesmo espaço e horário, e a avaliação escolhe um.</p>
+
+    <p class="impedimento">{{ edital.impedimento('artista', 'inscricoes') }}</p>
+    <fieldset [disabled]="envio.enviando()">
+      <legend class="so-leitor">Dados do projeto</legend>
+
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <input id="titulo" [formField]="formulario.titulo" autocomplete="off" [attr.aria-invalid]="!!motivo(formulario.titulo)" aria-describedby="erro-titulo">
+        <p id="erro-titulo" class="erro">{{ motivo(formulario.titulo) }}</p>
+      </div>
+
+      <div class="campo">
+        <label for="sinopse">Sinopse</label>
+        <textarea id="sinopse" rows="3" [formField]="formulario.sinopse" [attr.aria-invalid]="!!motivo(formulario.sinopse)" aria-describedby="erro-sinopse"></textarea>
+        <p id="erro-sinopse" class="erro">{{ motivo(formulario.sinopse) }}</p>
+      </div>
+
+      <fieldset class="campo linguagens" aria-describedby="erro-linguagem">
+        <legend>Linguagem</legend>
+        @for (opcao of linguagens; track opcao.id) {
+          <label [attr.data-linguagem]="opcao.id">
+            <input type="radio" [id]="'linguagem-' + opcao.id" [value]="opcao.id" [formField]="formulario.linguagem" [attr.aria-invalid]="!!motivo(formulario.linguagem)">
+            <span>{{ opcao.nome }}</span>
+          </label>
+        }
+        <p id="erro-linguagem" class="erro">{{ motivo(formulario.linguagem) }}</p>
+      </fieldset>
+
+      <div class="campo">
+        <label for="espaco">Espaço</label>
+        <select id="espaco" [formField]="formulario.espacoId" [attr.aria-invalid]="!!motivo(formulario.espacoId)" aria-describedby="erro-espaco">
+          <option value="">Escolha</option>
+          @for (opcao of opcoesDeEspaco(); track opcao.id) { <option [value]="opcao.id">{{ opcao.texto }}</option> }
+        </select>
+        <p id="erro-espaco" class="erro">{{ motivo(formulario.espacoId) }}</p>
+      </div>
+
+      <div class="campo curto">
+        <label for="horario">Horário</label>
+        <select id="horario" [formField]="formulario.horario" [attr.aria-invalid]="!!motivo(formulario.horario)" aria-describedby="erro-horario">
+          <option value="">Escolha</option>
+          @for (horario of horarios; track horario) { <option [value]="horario">{{ horario }}</option> }
+        </select>
+        <p id="erro-horario" class="erro">{{ motivo(formulario.horario) }}</p>
+      </div>
+
+      <div class="campo">
+        <label for="contato">E-mail de contato</label>
+        <input id="contato" type="email" [formField]="formulario.contato" autocomplete="off" [attr.aria-invalid]="!!motivo(formulario.contato)" aria-describedby="dica-contato erro-contato">
+        <p id="dica-contato" class="dica">Fica guardado no servidor. Não aparece em nenhuma lista.</p>
+        <p id="erro-contato" class="erro">{{ motivo(formulario.contato) }}</p>
+      </div>
+
+      <label class="marca-estreia">
+        <input id="estreia" type="checkbox" [formField]="formulario.estreia">
+        <span>É estreia: nunca foi apresentado</span>
+      </label>
+
+      <button type="submit" class="botao">{{ envio.enviando() ? 'Enviando' : 'Inscrever projeto' }}</button>
+    </fieldset>
+
+    @if (envio.estado() === 'certo') {
+      <p class="recado certo" role="status" tabindex="-1">{{ envio.recado() }} <a routerLink="/">Ver na programação</a></p>
+    }
+    @if (envio.estado() === 'falhou') { <p class="recado falhou" role="alert" tabindex="-1">{{ envio.recado() }}</p> }
+  </form>
+
+  <aside class="previa" aria-label="Prévia da folha">
+    <p class="rotulo">Assim ela vai para o poste</p>
+    <app-folha [projeto]="previa()" />
+  </aside>
+</div>

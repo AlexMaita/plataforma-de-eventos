@@ -1,0 +1,9 @@
+{
+  "name": "e2e-cypress",
+  "tags": ["tipo:e2e"],
+  "projectType": "application",
+  "implicitDependencies": ["api", "front"],
+  "targets": {
+    "e2e": { "command": "node --env-file-if-exists=.env e2e/cypress/rodar.ts", "dependsOn": [{ "projects": ["api", "front"], "target": "build" }] }
+  }
+}
