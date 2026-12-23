@@ -155,7 +155,7 @@ O que saiu disso:
 
 - **Não há login.** A pessoa é escolhida na tela e vai no cabeçalho `x-pessoa`. Qualquer um pode trocar. Isso serve para mostrar as regras, não para proteger nada.
 - **O Cypress em linguagem natural não rodou.** `cy.prompt` precisa de um projeto no Cypress Cloud. O [arquivo](e2e/cypress/linguagem-natural.cy.ts) está pronto e tipado, e os quatro testes aparecem como pulados. Para rodar, preencha o `.env` a partir do `.env.example`. Pode ser preciso ajustar as frases.
-- **O workflow não rodou no GitHub.** Os mesmos comandos passaram no Windows 11. Em um container Linux (Alpine) passaram especificações, compilação, lint e os testes de unidade e da API. As duas suítes de navegador só rodaram no Windows, e nada foi testado no macOS.
+- **Sistemas.** Tudo passou no Windows 11 e no Ubuntu do GitHub Actions, incluindo as duas suítes de navegador. Nada foi testado no macOS.
 - **Formulário de signals é experimental** no Angular 21. Está em uma tela só, com a versão fixada.
 - **Avisos do `npm audit`.** Em 22 de dezembro de 2026 eram 16, todos em ferramenta de compilação ou de desenvolvimento, e 7 deles altos. As dependências que rodam na API e na tela não têm nenhum. Parte do conserto pede o Angular 22.
 - **Um servidor, um edital.** As datas e os limites ficam em uma constante. Não dá para editar nem excluir espaço, projeto ou avaliação.
